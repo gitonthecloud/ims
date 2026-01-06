@@ -1,0 +1,88 @@
+Database Entities and their relationships
+
+Product
+* name
+* description
+* quantity (stock level)
+* unit price
+
+Location
+* street number
+* street name
+* suburb
+* state
+* post code
+* country
+
+Sales Order
+* customer details (foreign reference)
+* product details (foreign reference)
+* ordered quantity
+* sale price (keep it the same as unit price)
+* delivery information
+  - location
+  - date of delivery
+  - special instructions
+* payment details
+  - terms and conditions ? ... exclude for simplicity
+  - method
+  - due date
+* order number
+* order status
+
+Sales Shipment
+* customer details
+* supplier details
+* shipment value ?
+* package details
+  - contents description
+  - dimension
+  - weight
+* BOL (Bill Of Lading) ? ... exclude for simplicity
+* Airway Bill ? ... exclude for simplicity
+* Tax & duties ... exclude for simplicity
+
+Purchase Order
+* customer details
+* supplier details
+* product details
+* payment details
+* delivery schedule
+  - date
+* warranties & guarantees ... exclude for simplicity
+
+Purchase Receipt
+* supplier details
+  - name
+  - ABN
+* date of transaction (purchase / payment made)
+* product details
+  - name
+  - description
+  - quantity
+  - item price
+* total price
+* GST ... exclude for simplicity
+* Receipt number
+
+Customer
+* name
+* address
+* phone number
+* ABN
+
+Supplier
+* name
+* address
+* phone number
+* ABN
+
+Transaction
+* Sales Order
+* Sales Shipment
+* Purchase Order
+* Purchase Receipt
+* 
+
+Returns
+... exclude for simplicity

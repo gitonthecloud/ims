@@ -1,0 +1,3 @@
+CREATE DATABASE ims_test;
+
+GRANT ALL PRIVILEGES ON DATABASE ims_test TO imsusr_test;

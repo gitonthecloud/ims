@@ -1,0 +1,94 @@
+Question:
+is it a good idea to create a software entity called Transaction to capture relationship between sales order, purchase order and products, in an inventory management system?
+
+Suggested Answer:
+It can be a good idea — but only if you’re clear about what “Transaction” actually represents in your domain model. Let’s break it down so you can see the trade‑offs.
+
+🧩 Should you create a Transaction entity?
+👍 When it is a good idea
+Creating a Transaction entity works well if:
+
+1. You want a single, unified record of “something that moves inventory.”
+Examples:
+
+Sales order fulfillment
+
+Purchase order receipt
+
+Stock adjustments
+
+Transfers between warehouses
+
+In this case, Transaction becomes a generic inventory movement, and SO/PO are business documents that generate transactions.
+
+2. You want clean auditability
+A Transaction table gives you:
+
+A chronological ledger of all inventory changes
+
+A single source of truth for stock levels
+
+Easy reconciliation and reporting
+
+3. You want to decouple business processes from inventory math
+Sales orders and purchase orders don’t directly change stock — transactions do.
+This separation keeps your system clean and predictable.
+
+👎 When it’s not a good idea
+Avoid a Transaction entity if:
+
+1. You intend it to “link” SO ↔ PO ↔ Products
+Sales orders and purchase orders don’t normally link directly.
+They’re separate documents with separate lifecycles.
+
+Forcing them into a single “Transaction” object can:
+
+Blur responsibilities
+
+Make the domain model confusing
+
+Create circular or ambiguous relationships
+
+2. You’re mixing business documents with inventory movements
+A sales order is not a transaction.
+A purchase order is not a transaction.
+They cause transactions (e.g., shipment, receipt).
+
+If you merge them, you lose clarity.
+
+🧱 A clean domain model (industry standard)
+Here’s the pattern used by most ERPs (SAP, NetSuite, Odoo, Dynamics):
+
+Code
+PurchaseOrder ----> PurchaseReceipt ----> InventoryTransaction
+SalesOrder    ----> SalesShipment   ----> InventoryTransaction
+Orders = intent
+
+Shipments/Receipts = execution
+
+Transactions = actual stock movement
+
+This keeps everything tidy and scalable.
+
+🧠 My recommendation
+Yes — create a Transaction entity, but use it specifically for inventory movements, not as a catch‑all link between SO and PO.
+
+It should represent things like:
+
+Quantity change
+
+Product
+
+Warehouse
+
+Timestamp
+
+Source document (SO, PO, Adjustment, Transfer, etc.)
+
+This gives you:
+
+A proper inventory ledger
+
+Clean separation of concerns
+
+Flexibility for future features (returns, transfers, manufacturing, etc.)
