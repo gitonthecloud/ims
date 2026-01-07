@@ -61,28 +61,28 @@ async def login(request: Request):
             detail="Invalid login credentials"
         )
 
-@app.post("/products/", response_model=schema.ItemOut, dependencies=[Depends(verify_token)])
-def create_item(item: schema.ItemCreate, db: Session = Depends(get_db)):
-    db_item = model.Item(**item.model_dump())
+@app.post("/products/", response_model=schema.ProductOut, dependencies=[Depends(verify_token)])
+def create_item(item: schema.ProductCreate, db: Session = Depends(get_db)):
+    db_item = model.Product(**item.model_dump())
     db.add(db_item)
     db.commit()
     db.refresh(db_item)
     return db_item
 
-@app.get("/products/", response_model=list[schema.ItemOut], dependencies=[Depends(verify_token)])
+@app.get("/products/", response_model=list[schema.ProductOut], dependencies=[Depends(verify_token)])
 def read_items(db: Session = Depends(get_db)):
-    return db.query(model.Item).all()
+    return db.query(model.Product).all()
 
-@app.get("/products/{prod_id}", response_model=schema.ItemOut, dependencies=[Depends(verify_token)])
+@app.get("/products/{prod_id}", response_model=schema.ProductOut, dependencies=[Depends(verify_token)])
 def read_item(prod_id: int, db: Session = Depends(get_db)):
-    item = db.query(model.Item).filter(model.Item.id == prod_id).first()
+    item = db.query(model.Product).filter(model.Product.id == prod_id).first()
     if not item:
         raise HTTPException(status_code=404, detail="Item not found")
     return item
 
-@app.put("/products/{prod_id}", response_model=schema.ItemOut, dependencies=[Depends(verify_token)])
-def update_item(prod_id: int, item: schema.ItemUpdate, db: Session = Depends(get_db)):
-    db_item = db.query(model.Item).filter(model.Item.id == prod_id).first()
+@app.put("/products/{prod_id}", response_model=schema.ProductOut, dependencies=[Depends(verify_token)])
+def update_item(prod_id: int, item: schema.ProductUpdate, db: Session = Depends(get_db)):
+    db_item = db.query(model.Product).filter(model.Product.id == prod_id).first()
     if not db_item:
         raise HTTPException(status_code=404, detail="Item not found")
     for key, value in item.dict(exclude_unset=True).items():
@@ -93,7 +93,7 @@ def update_item(prod_id: int, item: schema.ItemUpdate, db: Session = Depends(get
 
 @app.delete("/products/{prod_id}", dependencies=[Depends(verify_token)])
 def delete_item(prod_id: int, db: Session = Depends(get_db)):
-    db_item = db.query(model.Item).filter(model.Item.id == prod_id).first()
+    db_item = db.query(model.Product).filter(model.Product.id == prod_id).first()
     if not db_item:
         raise HTTPException(status_code=404, detail="Item not found")
     db.delete(db_item)
