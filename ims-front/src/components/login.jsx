@@ -42,7 +42,9 @@ export default function Login() {
       })
       .then((data) => {
         const usr = {
-          username: email,
+          username: data.name,
+          role: data.role,
+          email: data.email,
           access_token: data.access_token
         }
         setUser(usr);
