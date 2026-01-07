@@ -72,7 +72,7 @@ const ForgotPassword = () => {
       <main className="">
         <div className="paper">
           <Box variant="outlined" className="box">
-            <Typography component="h1" variant="h4" gutterBottom>Forgot Password</Typography>
+            <Typography component="h1" variant="h3" gutterBottom>Forgot Password</Typography>
             <Typography component="p" gutterBottom>Forgot-Password page for IMS App</Typography>
           </Box>
           <form className="form" method="post" onSubmit={sendNow}>
