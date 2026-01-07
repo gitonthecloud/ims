@@ -9,7 +9,6 @@ export default function Navbar() {
   const resetUser = useResetAtom(userAtom);
   const currentUser = useAtomValue(userAtom);
   const isAuthenticated = useAtomValue(isAuthenticatedAtom);
-  console.log('currentUser:', currentUser);
 
   return (
     <div>
@@ -20,6 +19,7 @@ export default function Navbar() {
         <Link to="/about" style={{ marginLeft: "10px" }}>About</Link>
         <Link to="/login" style={{ marginLeft: "10px" }}>Login</Link>
         <Link to="/" onClick={resetUser} style={{ marginLeft: "10px" }}>Logout</Link>
+        <Link to="/register" style={{ marginLeft: "10px" }}>Register</Link>
       </nav>
       { isAuthenticated &&
         <div>current user: <p>{currentUser.username}</p></div>
