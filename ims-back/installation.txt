@@ -1,1 +1,1 @@
-pip install fastapi uvicorn sqlalchemy psycopg2-binary pydantic
+pip install fastapi uvicorn sqlalchemy psycopg2-binary pydantic bcrypt
