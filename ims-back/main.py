@@ -1,0 +1,101 @@
+from fastapi import FastAPI, Depends, Request, HTTPException
+from starlette import status
+from sqlalchemy.orm import Session
+import model, schema
+from db import engine, Base, get_db
+from fastapi.middleware.cors import CORSMiddleware
+from jwt_oauth import create_access_token2, verify_token
+import os, json
+from fastapi.responses import JSONResponse
+
+
+# Create tables
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title="Inventory Management System")
+
+# Define allowed origins
+origins = [
+"http://localhost",
+"http://localhost:3000", # origin of front-end
+]
+
+# Add CORS middleware
+app.add_middleware(
+CORSMiddleware,
+allow_origins=origins, # List of allowed origins
+allow_credentials=True, # Allow cookies and credentials
+allow_methods=["*"], # Allow all HTTP methods
+allow_headers=["*"], # Allow all headers
+)
+
+@app.post('/login')
+async def login(request: Request):
+    raw_body = await request.body()
+    body = json.loads(raw_body.decode('utf-8'))
+    usernm = body.get('email', None)
+    passwd = body.get('password', None)
+
+    # Use env var for testing for now
+    USERNAME = os.getenv('USERNAME', '')
+    PASSWORD = os.getenv('PASSWORD', '')
+
+    if usernm == USERNAME and passwd == PASSWORD:
+        # Generate the JWT token
+        access_token = create_access_token2()
+        resp = JSONResponse(
+            status_code=200,
+            content={"message": "login success",
+                     "access_token": access_token,
+                     "token_type": "bearer"
+                     })
+                
+        # Set secure=False for local testing
+        # resp.set_cookie('at', access_token.get('acctok',''),
+        #                 expires=access_token.get('expiry'),
+        #                 secure=False, httponly=True, samesite='none')
+        return resp
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid login credentials"
+        )
+
+@app.post("/products/", response_model=schema.ItemOut, dependencies=[Depends(verify_token)])
+def create_item(item: schema.ItemCreate, db: Session = Depends(get_db)):
+    db_item = model.Item(**item.model_dump())
+    db.add(db_item)
+    db.commit()
+    db.refresh(db_item)
+    return db_item
+
+@app.get("/products/", response_model=list[schema.ItemOut], dependencies=[Depends(verify_token)])
+def read_items(db: Session = Depends(get_db)):
+    return db.query(model.Item).all()
+
+@app.get("/products/{prod_id}", response_model=schema.ItemOut, dependencies=[Depends(verify_token)])
+def read_item(prod_id: int, db: Session = Depends(get_db)):
+    item = db.query(model.Item).filter(model.Item.id == prod_id).first()
+    if not item:
+        raise HTTPException(status_code=404, detail="Item not found")
+    return item
+
+@app.put("/products/{prod_id}", response_model=schema.ItemOut, dependencies=[Depends(verify_token)])
+def update_item(prod_id: int, item: schema.ItemUpdate, db: Session = Depends(get_db)):
+    db_item = db.query(model.Item).filter(model.Item.id == prod_id).first()
+    if not db_item:
+        raise HTTPException(status_code=404, detail="Item not found")
+    for key, value in item.dict(exclude_unset=True).items():
+        setattr(db_item, key, value)
+    db.commit()
+    db.refresh(db_item)
+    return db_item
+
+@app.delete("/products/{prod_id}", dependencies=[Depends(verify_token)])
+def delete_item(prod_id: int, db: Session = Depends(get_db)):
+    db_item = db.query(model.Item).filter(model.Item.id == prod_id).first()
+    if not db_item:
+        raise HTTPException(status_code=404, detail="Item not found")
+    db.delete(db_item)
+    db.commit()
+    return {"message": "Item deleted successfully"}
