@@ -55,8 +55,6 @@ function Products() {
   };
 
   const fetchItems = useCallback ( async () => {
-
-    console.log('current user:', user);
     const res = await fetch(API_URL, {
       method: 'GET',
       headers: headers,

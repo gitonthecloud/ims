@@ -12,7 +12,6 @@ export default function Home() {
   return (
     
     <div>
-    { console.log('isAuthenticated:', isAuthenticated) }
     {
       isAuthenticated &&
       <div>
