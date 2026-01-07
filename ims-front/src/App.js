@@ -6,6 +6,7 @@ import NotFound from './components/not-found';
 import About from './components/about';
 import Products from './components/products';
 import Login from './components/login';
+import Register from "./components/register";
 
 
 
@@ -25,6 +26,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/products" element={<Products />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
           </Routes>
         </div>
       </Router>
