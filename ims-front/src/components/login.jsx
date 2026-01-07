@@ -14,7 +14,6 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const setUser = useSetAtom(userAtom);
@@ -73,13 +72,11 @@ export default function Login() {
     }
 
     try {
-      setLoading(true);
       await loginAPI({ email, password });
       // alert("Login successful!");
     } catch(err) {
       setError(err.message);
     } finally {
-      setLoading(false);
       setSubmitting(false);
     }
   }

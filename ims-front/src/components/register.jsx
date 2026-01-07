@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { userAtom, isAuthenticatedAtom } from './user-session';
-import { useSetAtom, useAtomValue } from 'jotai';
+import { isAuthenticatedAtom } from './user-session';
+import { useAtomValue } from 'jotai';
 import { useNavigate } from 'react-router-dom';
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
@@ -14,7 +14,6 @@ export default function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
   const [registered, setRegistered] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -69,14 +68,12 @@ export default function Register() {
     }
 
     try {
-      setLoading(true);
       await registerAPI({ username, email, password });
       setRegistered(true);
       alert("Registration successful!\nPlease login again.");
     } catch(err) {
       setError(err.message);
     } finally {
-      setLoading(false);
       setSubmitting(false);
     }
   }
