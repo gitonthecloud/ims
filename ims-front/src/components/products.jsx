@@ -110,7 +110,7 @@ function Products() {
   }, [itemChange, fetchItems]);
 
   return (
-    <div style={{ padding: "20px" }}>
+    <div className='' style={{ padding: "20px" }}>
       <h2>Products</h2>
       <AddProductForm onAdd={addItem} />
 

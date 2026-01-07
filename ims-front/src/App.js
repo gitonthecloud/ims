@@ -20,7 +20,7 @@ function App() {
 
       <Router>
         <Navbar />
-        <div className="backdrop">
+        <div className="">
 
           {/* Defines what component to render when a specific route is visited */}
           <Routes>

@@ -47,3 +47,14 @@
   font-size: calc(10px + 2vmin);
   color: rgb(77, 70, 70);
 }
+
+html {
+  font-family: "Montserrat", sans-serif;
+}
+body {
+  background: #eee;
+  padding: 0 16px;
+
+  /* Background images are from transparenttextures.com */
+  background-image: url("../public/cubes.png");
+}
