@@ -10,7 +10,7 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  // const [usr, setUsr] = useAtom(user);
+
   const setUser = useSetAtom(userAtom);
   const isAuthenticated = useAtomValue(isAuthenticatedAtom);
 
@@ -41,8 +41,11 @@ export default function Login() {
         return response.json();
       })
       .then((data) => {
-        console.log('login data:', data);
-        setUser(data);
+        const usr = {
+          username: email,
+          access_token: data.access_token
+        }
+        setUser(usr);
       });
   }
 
