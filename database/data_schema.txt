@@ -86,3 +86,10 @@ Transaction
 
 Returns
 ... exclude for simplicity
+
+
+User
+* name
+* role
+* email
+* password
