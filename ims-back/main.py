@@ -90,6 +90,9 @@ async def login(request: Request, db: Session = Depends(get_db)):
         resp = JSONResponse(
             status_code=200,
             content={"message": "login success",
+                     "name": user['name'],
+                     "role": user['role'],
+                     "email": user['email'],
                      "access_token": access_token,
                      "token_type": "bearer"
                      })
