@@ -1,6 +1,8 @@
 import { useEffect, useState, memo, useCallback } from "react";
 import '../App.css';
 import AddProductForm from "./add-product-form";
+import { useAtomValue } from 'jotai';
+import { userAtom } from './user-session';
 
 const API_URL = "http://127.0.0.1:8000/products/";
 
@@ -43,15 +45,28 @@ const ProductItem2 = memo(({ product }) => {
 function Products() {  
   const [items, setItems] = useState([]);
   const [itemChange, setItemChange] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState();
+  const user = useAtomValue(userAtom);
+  const headers = {
+    'Accept': 'application/json',
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + user.access_token
+  };
 
   const fetchItems = useCallback ( async () => {
+
+    console.log('current user:', user);
     const res = await fetch(API_URL, {
       method: 'GET',
+      headers: headers,
       credentials: 'include', // Ensures cookies are sent
       });
     if (!res.ok) {
       // throw new Error(`HTTP error! Status: ${res.status}`);
-      console.log('HTTP error!');
+      console.log('HTTP error while fetching products!');
+      
+      setError(res.status + ' ' + res.statusText);
       setItems([]);
     } else {
 
@@ -68,10 +83,7 @@ function Products() {
   const addItem = async ({ name, description, quantity, price}) => {
     await fetch(API_URL, {
       method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json'
-      },
+      headers: headers,
       credentials: 'include', // Ensures cookies are sent
       body: JSON.stringify({ name, description, quantity, price })
     });
@@ -84,6 +96,7 @@ function Products() {
   const deleteItem = useCallback( async (id) => {
     await fetch(`${API_URL}${id}`, {
       method: 'DELETE',
+      headers: headers,
       credentials: 'include', // Ensures cookies are sent
     });
     setItemChange(true);
@@ -105,9 +118,13 @@ function Products() {
 
       <div style={styles.card}>
         {
+          !error &&
           items.map(item => <ProductItem key={item.id} product={item} onDelete={deleteItem} />)
           // items.map(item => <ProductItem2 key={item.id} product={item} />)
         }
+        {error && (
+          <div style={{ color: "red", marginBottom: "10px" }}>{error}</div>
+        )}
       </div>
 
     </div>
