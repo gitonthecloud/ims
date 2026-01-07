@@ -7,9 +7,6 @@ export default function NotFound() {
     <div>
       <h2>404 - Not Found</h2>
       <p>The page you are looking for does not exist.</p>
-
-      <p className="textblock">This page demonstrates the use of a fallback route for
-        handling non-existent pages in the web application.</p>
       <button onClick={() => navigate('/')}>Go Back Home</button>
     </div>
   );
