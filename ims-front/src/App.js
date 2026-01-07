@@ -8,6 +8,7 @@ import Products from './components/products';
 import Login from './components/login';
 import Register from "./components/register";
 import Users from "./components/users";
+import ForgotPassword from "./components/forgot-password";
 
 
 
@@ -29,6 +30,7 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route path="/users" element={<Users />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
           </Routes>
         </div>
       </Router>
