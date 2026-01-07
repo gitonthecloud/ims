@@ -37,7 +37,6 @@ const User = memo(({ user, onDelete }) => {
 function Users() {  
   const [users, setUsers] = useState([]);
   const [userChange, setUserChange] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState();
   const user = useAtomValue(userAtom);
   const headers = {
