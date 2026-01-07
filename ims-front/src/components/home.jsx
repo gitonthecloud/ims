@@ -2,13 +2,11 @@ import '../App.css';
 import { useNavigate } from 'react-router-dom';
 import { userAtom, isAuthenticatedAtom } from './user-session';
 import { useAtomValue } from 'jotai';
-// import { useAtomValue } from "jotai";
 
 
 export default function Home() {
   const navigate = useNavigate(); // programmatically navigate between routes
 
-  // const user = useAtomValue(userAtom);
   const isAuthenticated = useAtomValue(isAuthenticatedAtom);
 
   return (
