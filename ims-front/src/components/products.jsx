@@ -1,8 +1,9 @@
-import { useEffect, useState, memo, useCallback } from "react";
+import { useEffect, useState, memo, useCallback, Suspense } from "react";
 import '../App.css';
 import AddProductForm from "./add-product-form";
 import { useAtomValue } from 'jotai';
 import { userAtom } from './user-session';
+
 
 const API_URL = "http://127.0.0.1:8000/products/";
 
@@ -26,10 +27,12 @@ const areEqual = (prevProps, nextProps) => {
 const ProductItem = memo(({ product, onDelete }) => {
   console.log('rendering product', product.id);
   return (
-    <p key={product.id} style={styles.item}>
-      {product.name} — {product.quantity} unit — ${product.price}
-      <button onClick={() => onDelete(product.id)} style={styles.button}>Delete</button>
-    </p>
+    <tr key={product.id}>
+      <td>{product.name}</td>
+      <td>{product.quantity}</td>
+      <td>{product.price}</td>
+      <td><button onClick={() => onDelete(product.id)} style={styles.button}>Delete</button></td>
+    </tr>
   );
 }, areEqual);
 const ProductItem2 = memo(({ product }) => {
@@ -110,22 +113,34 @@ function Products() {
   }, [itemChange, fetchItems]);
 
   return (
-    <div className='' style={{ padding: "20px" }}>
-      <h2>Products</h2>
-      <AddProductForm onAdd={addItem} />
+    <Suspense fallback={<div>Loading Products...</div>}>
+      <div className='' style={{ padding: "20px" }}>
+        <h2>Products</h2>
+        <AddProductForm onAdd={addItem} />
 
-      <div style={styles.card}>
-        {
-          !error &&
-          items.map(item => <ProductItem key={item.id} product={item} onDelete={deleteItem} />)
-          // items.map(item => <ProductItem2 key={item.id} product={item} />)
-        }
-        {error && (
-          <div style={{ color: "red", marginBottom: "10px" }}>{error}</div>
-        )}
+        <div style={styles.card}>
+          <table>
+            <thead>
+            <tr>
+              <th>Name</th>
+              <th>Quantity</th>
+              <th>Price</th>
+            </tr>
+            </thead>
+            <tbody>
+              {
+                !error &&
+                items.map(item => <ProductItem key={item.id} product={item} onDelete={deleteItem} />)
+
+              }
+            </tbody>
+          </table>
+          {error && (
+            <div style={{ color: "red", marginBottom: "10px" }}>{error}</div>
+          )}
+        </div>
       </div>
-
-    </div>
+    </Suspense>
   );
 }
 
