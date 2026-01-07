@@ -99,12 +99,12 @@ async def login2(request: Request):
 # Product APIs
 
 @app.post("/products/", response_model=schema.ProductOut, dependencies=[Depends(verify_token)])
-def create_product(item: schema.ProductCreate, db: Session = Depends(get_db)):
-    db_item = model.Product(**item.model_dump())
-    db.add(db_item)
+def create_product(prod: schema.ProductCreate, db: Session = Depends(get_db)):
+    db_prod = model.Product(**prod.model_dump())
+    db.add(db_prod)
     db.commit()
-    db.refresh(db_item)
-    return db_item
+    db.refresh(db_prod)
+    return db_prod
 
 @app.get("/products/", response_model=list[schema.ProductOut], dependencies=[Depends(verify_token)])
 def read_products(db: Session = Depends(get_db)):
@@ -139,6 +139,14 @@ def delete_product(prod_id: int, db: Session = Depends(get_db)):
 
 # ------------
 # User APIs
+
+@app.post("/users/", response_model=schema.UserOut, dependencies=[Depends(verify_token)])
+def create_user(user: schema.UserCreate, db: Session = Depends(get_db)):
+    db_user = model.User(**user.model_dump())
+    db.add(db_user)
+    db.commit()
+    db.refresh(db_user)
+    return db_user
 
 @app.get("/users/", response_model=list[schema.UserOut], dependencies=[Depends(verify_token)])
 def read_users(db: Session = Depends(get_db)):
