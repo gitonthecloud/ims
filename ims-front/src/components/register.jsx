@@ -2,6 +2,11 @@ import { useEffect, useState } from 'react';
 import { userAtom, isAuthenticatedAtom } from './user-session';
 import { useSetAtom, useAtomValue } from 'jotai';
 import { useNavigate } from 'react-router-dom';
+import Button from "@mui/material/Button";
+import Box from "@mui/material/Box";
+import CircularProgress from "@mui/material/CircularProgress";
+import Typography from "@mui/material/Typography";
+import TextField from "@mui/material/TextField";
 
 
 export default function Register() {
@@ -11,6 +16,7 @@ export default function Register() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [registered, setRegistered] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const isAuthenticated = useAtomValue(isAuthenticatedAtom);
 
@@ -50,6 +56,7 @@ export default function Register() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
+    setSubmitting(true);
 
     // Client-side validation
     if (!emailRegex.test(email)) {
@@ -70,6 +77,7 @@ export default function Register() {
       setError(err.message);
     } finally {
       setLoading(false);
+      setSubmitting(false);
     }
   }
 
@@ -86,85 +94,57 @@ export default function Register() {
     }
   }, [registered, navigate]);
 
-  return (
+  return ( 
     <div>
-      <form
+      <form className="form" method="post" onSubmit={handleSubmit}
         style={styles.form}
       >
-        <h2>Register</h2>
+        <Box variant="outlined" className="box">
+          <Typography component="h1" variant="h3" gutterBottom>Sign Up</Typography>
+          <Typography component="p" gutterBottom>Sign-Up page for IMS App</Typography>
+        </Box>
+
 
         {error && (
           <div style={{ color: "red", marginBottom: "10px" }}>{error}</div>
         )}
 
-        <div style={styles.field}>
-          <label>Name</label>
-          <input
-            type="text"
-            required
-            value={username}  // html input controlled by React state
-            onChange={nameChanged}
-            placeholder='Enter name here'
-          />    
-        </div>
-        <div style={styles.field}>
-          <label>Email</label>
-          <input
-            type="email"
-            required
-            value={email}  // html input controlled by React state
-            onChange={emailChanged}
-            placeholder='Enter email here'
-          />    
-        </div>
-        <div style={styles.field}>
-          <label>Password</label>
-          <input
-            type="password"
-            required
-            value={password} // html input controlled by React state
-            onChange={passwordChanged}
-            placeholder='Enter password here'
-          />    
-        </div>
-        <button
-          type="submit"
-          onClick={handleSubmit}
+        <TextField required className="text-field" margin="normal" name="name"
+          label="User name" type="text" value={username} onChange={nameChanged} />
+
+
+          <TextField required className="text-field" margin="normal" name="email"
+            label="Email Address" type="email" value={email} onChange={emailChanged} />
+
+          <TextField required className="text-field" margin="normal" name="password"
+            label="Password" type="password" value={password} onChange={passwordChanged} />
+
+        <Button disabled={submitting} type="submit" variant="contained" color="primary"
           style={{
-            width: "100px",
-            padding: "10px",
-            backgroundColor: "#007bff",
-            color: "#fff",
-            border: "none",
-            borderRadius: "4px",
-            cursor: "pointer",
-            textAlign: "center",
-            marginTop: "40px"
+            fontWeight: "bold",
+
+
           }}
         >
-          {loading ? "Registering..." : "GO"}
-        </button>
+          {submitting && <CircularProgress size={24} className="button-progress" />}
+          {submitting ? "Signing up ..." : "SIGN UP"}
+        </Button>
+
+        <a className="forgotPswd" href={'/forgot-password'}>Forgot password?</a>
       </form>
     </div>
   );
-
 }
 
 
-// Simple inline styles for demo purposes
+
+// public/css/styles.css does not work. Need to keep this for now
 const styles = {
   form: {
     width: "400px",
-
     margin: "50px auto",
     padding: "20px",
     border: "2px solid #ccc",
-    borderRadius: "20px",
-    fontFamily: "Arial, sans-serif",
-  },
-  field: {
-    marginBottom: "15px",
-    display: "flex",
-    flexDirection: "column"
-  },
+    borderRadius: "20px"
+  }
 };
