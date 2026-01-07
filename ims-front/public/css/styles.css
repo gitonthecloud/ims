@@ -29,3 +29,11 @@
   border-radius: "20px";
   /* font-family: "Arial, sans-serif"; */
 }
+
+.errorm {
+  color: darkred;
+}
+
+.successm {
+  color: blue;
+}
