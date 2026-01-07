@@ -29,6 +29,28 @@ allow_methods=["*"], # Allow all HTTP methods
 allow_headers=["*"], # Allow all headers
 )
 
+@app.post('/register')
+async def register(request: Request, db: Session = Depends(get_db)):
+    raw_body = await request.body()
+    body = json.loads(raw_body.decode('utf-8'))
+
+    db_user = model.User(
+        name=body.get('name', None),
+        email=body.get('email', None),
+        password=body.get('password', None)
+    )
+    db.add(db_user)
+    db.commit()
+    db.refresh(db_user)
+
+    resp = JSONResponse(
+        status_code=200,
+        content={"message": "registration success"}
+    )
+
+    return resp
+
+
 @app.post('/login')
 async def login(request: Request, db: Session = Depends(get_db)):
     raw_body = await request.body()
