@@ -1,4 +1,4 @@
-import { useEffect, useState, memo, useCallback } from "react";
+import { useEffect, useState, memo, useCallback, Suspense } from "react";
 import '../App.css';
 import AddUserForm from "./add-user-form";
 import { useAtomValue } from 'jotai';
@@ -26,10 +26,12 @@ const areEqual = (prevProps, nextProps) => {
 const User = memo(({ user, onDelete }) => {
   console.log('rendering user', user.id);
   return (
-    <p key={user.id} style={styles.user}>
-      {user.name} — {user.role} — {user.email}
-      <button onClick={() => onDelete(user.id)} style={styles.button}>Delete</button>
-    </p>
+    <tr key={user.id}>
+      <td>{user.name}</td>
+      <td>{user.role}</td>
+      <td>{user.email}</td>
+      <td><button onClick={() => onDelete(user.id)} style={styles.button}>Delete</button></td>
+    </tr>
   );
 }, areEqual);
 
@@ -101,21 +103,33 @@ function Users() {
   }, [userChange, fetchUsers]);
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h2>Users</h2>
-      <AddUserForm onAdd={addUser} />
+    <Suspense fallback={<div>Loading Users...</div>}>
+      <div style={{ padding: "20px" }}>
+        <h2>Users</h2>
+        <AddUserForm onAdd={addUser} />
 
-      <div style={styles.card}>
-        {
-          !error &&
-          users.map(user => <User key={user.id} user={user} onDelete={deleteUser} />)
-        }
-        {error && (
-          <div style={{ color: "red", marginBottom: "10px" }}>{error}</div>
-        )}
+        <div style={styles.card}>
+          <table>
+            <thead>
+            <tr>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Email</th>
+            </tr>
+            </thead>
+            <tbody>
+              {
+                !error &&
+                users.map(user => <User key={user.id} user={user} onDelete={deleteUser} />)
+              }
+            </tbody>
+          </table>
+          {error && (
+            <div style={{ color: "red", marginBottom: "10px" }}>{error}</div>
+          )}
+        </div>
       </div>
-
-    </div>
+    </Suspense>
   );
 }
 
