@@ -30,7 +30,40 @@ allow_headers=["*"], # Allow all headers
 )
 
 @app.post('/login')
-async def login(request: Request):
+async def login(request: Request, db: Session = Depends(get_db)):
+    raw_body = await request.body()
+    body = json.loads(raw_body.decode('utf-8'))
+    usernm = body.get('email', None)
+    passwd = body.get('password', None)
+
+    # Logical AND conditions must be specified as comma-separated lists here
+    user_rec = db.query(model.User).filter(model.User.email == usernm, model.User.password == passwd).first()
+    if not user_rec:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    user_model = schema.UserBase.model_validate(user_rec.__dict__)
+    user = user_model.model_dump()
+
+    if user:
+        # Generate the JWT token
+        access_token = create_access_token2()
+        resp = JSONResponse(
+            status_code=200,
+            content={"message": "login success",
+                     "access_token": access_token,
+                     "token_type": "bearer"
+                     })
+
+        return resp
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid login credentials"
+        )
+    
+
+@app.post('/login2')
+async def login2(request: Request):
     raw_body = await request.body()
     body = json.loads(raw_body.decode('utf-8'))
     usernm = body.get('email', None)
@@ -60,6 +93,7 @@ async def login(request: Request):
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid login credentials"
         )
+
 
 # ------------
 # Product APIs
