@@ -61,8 +61,11 @@ async def login(request: Request):
             detail="Invalid login credentials"
         )
 
+# ------------
+# Product APIs
+
 @app.post("/products/", response_model=schema.ProductOut, dependencies=[Depends(verify_token)])
-def create_item(item: schema.ProductCreate, db: Session = Depends(get_db)):
+def create_product(item: schema.ProductCreate, db: Session = Depends(get_db)):
     db_item = model.Product(**item.model_dump())
     db.add(db_item)
     db.commit()
@@ -70,18 +73,18 @@ def create_item(item: schema.ProductCreate, db: Session = Depends(get_db)):
     return db_item
 
 @app.get("/products/", response_model=list[schema.ProductOut], dependencies=[Depends(verify_token)])
-def read_items(db: Session = Depends(get_db)):
+def read_products(db: Session = Depends(get_db)):
     return db.query(model.Product).all()
 
 @app.get("/products/{prod_id}", response_model=schema.ProductOut, dependencies=[Depends(verify_token)])
-def read_item(prod_id: int, db: Session = Depends(get_db)):
+def read_product(prod_id: int, db: Session = Depends(get_db)):
     item = db.query(model.Product).filter(model.Product.id == prod_id).first()
     if not item:
         raise HTTPException(status_code=404, detail="Item not found")
     return item
 
 @app.put("/products/{prod_id}", response_model=schema.ProductOut, dependencies=[Depends(verify_token)])
-def update_item(prod_id: int, item: schema.ProductUpdate, db: Session = Depends(get_db)):
+def update_product(prod_id: int, item: schema.ProductUpdate, db: Session = Depends(get_db)):
     db_item = db.query(model.Product).filter(model.Product.id == prod_id).first()
     if not db_item:
         raise HTTPException(status_code=404, detail="Item not found")
@@ -92,10 +95,24 @@ def update_item(prod_id: int, item: schema.ProductUpdate, db: Session = Depends(
     return db_item
 
 @app.delete("/products/{prod_id}", dependencies=[Depends(verify_token)])
-def delete_item(prod_id: int, db: Session = Depends(get_db)):
+def delete_product(prod_id: int, db: Session = Depends(get_db)):
     db_item = db.query(model.Product).filter(model.Product.id == prod_id).first()
     if not db_item:
         raise HTTPException(status_code=404, detail="Item not found")
     db.delete(db_item)
     db.commit()
     return {"message": "Item deleted successfully"}
+
+# ------------
+# User APIs
+
+@app.get("/users/", response_model=list[schema.UserOut], dependencies=[Depends(verify_token)])
+def read_users(db: Session = Depends(get_db)):
+    return db.query(model.User).all()
+
+@app.get("/users/{user_id}", response_model=schema.UserOut, dependencies=[Depends(verify_token)])
+def read_user(user_id: int, db: Session = Depends(get_db)):
+    user = db.query(model.User).filter(model.User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return user
