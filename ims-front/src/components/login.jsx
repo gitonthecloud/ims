@@ -140,8 +140,8 @@ const styles = {
 
     margin: "50px auto",
     padding: "20px",
-    border: "1px solid #ccc",
-    borderRadius: "5px",
+    border: "2px solid #ccc",
+    borderRadius: "20px",
     fontFamily: "Arial, sans-serif",
   },
   field: {
