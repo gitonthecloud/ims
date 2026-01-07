@@ -27,8 +27,8 @@ export default function Login() {
     await fetch(url, {
       method: 'POST',
       headers: {
-              'Accept': 'application/json',
-              'Content-Type': 'application/json'
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
       },
       credentials: 'include', // Ensures cookies are sent
       body: JSON.stringify({email: email, password: password})
@@ -38,14 +38,12 @@ export default function Login() {
         if (!response.ok) {
           throw Error(response.statusText)
         }
+        return response.json();
+      })
+      .then((data) => {
+        console.log('login data:', data);
+        setUser(data);
       });
-
-
-    // return new Promise((resolve, reject) => {
-    //   setTimeout(() => {
-    //     resolve({ token: "secure-jwt-token" });
-    //   }, 1000);
-    // });
   }
 
   async function handleSubmit(e) {
@@ -66,8 +64,6 @@ export default function Login() {
       setLoading(true);
       await loginAPI({ email, password });
       alert("Login successful!");
-      setUser(email);
-      // navigate('/');
     } catch(err) {
       setError(err.message);
     } finally {
