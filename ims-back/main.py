@@ -5,7 +5,7 @@ import model, schema
 from db import engine, Base, get_db
 from fastapi.middleware.cors import CORSMiddleware
 from jwt_oauth import create_access_token2, verify_token
-import os, json
+import os, json, bcrypt
 from fastapi.responses import JSONResponse
 
 
@@ -29,15 +29,30 @@ allow_methods=["*"], # Allow all HTTP methods
 allow_headers=["*"], # Allow all headers
 )
 
+def hash(plain_text_password: str) -> str:
+    # Convert password to bytes
+    password_bytes = plain_text_password.encode('utf-8')
+
+    # Generate salt
+    salt = bcrypt.gensalt()
+
+    # Create hash
+    hashed_password = bcrypt.hashpw(password_bytes, salt)
+
+    return hashed_password.decode('utf-8')
+
 @app.post('/register')
 async def register(request: Request, db: Session = Depends(get_db)):
     raw_body = await request.body()
     body = json.loads(raw_body.decode('utf-8'))
+    username = body.get('name', None),
+    email = body.get('email', None),
+    password = body.get('password', None)
 
     db_user = model.User(
-        name=body.get('name', None),
-        email=body.get('email', None),
-        password=body.get('password', None)
+        name=username,
+        email=email,
+        password=hash(password)
     )
     db.add(db_user)
     db.commit()
@@ -55,18 +70,21 @@ async def register(request: Request, db: Session = Depends(get_db)):
 async def login(request: Request, db: Session = Depends(get_db)):
     raw_body = await request.body()
     body = json.loads(raw_body.decode('utf-8'))
-    usernm = body.get('email', None)
-    passwd = body.get('password', None)
+    usernm = body.get('email', '')
+    passwd = body.get('password', '').encode('utf-8') # bcrypt needs encoded input to work
 
     # Logical AND conditions must be specified as comma-separated lists here
-    user_rec = db.query(model.User).filter(model.User.email == usernm, model.User.password == passwd).first()
+    user_rec = db.query(model.User).filter(model.User.email == usernm).first()
     if not user_rec:
         raise HTTPException(status_code=404, detail="User not found")
     
     user_model = schema.UserBase.model_validate(user_rec.__dict__)
     user = user_model.model_dump()
 
-    if user:
+    stored_hash_password = user['password'].encode('utf-8') # bcrypt needs encoded input
+    is_valid = bcrypt.checkpw(passwd, stored_hash_password)
+
+    if user and is_valid:
         # Generate the JWT token
         access_token = create_access_token2()
         resp = JSONResponse(
