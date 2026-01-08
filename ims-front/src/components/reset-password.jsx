@@ -4,13 +4,17 @@ import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
-import axios from "axios";
+// import axios from "axios";
 // import ENV from "../env";
 // import { encrypt } from "../encrypter";
 
-axios.defaults.withCredentials = true;
+
 
 const ResetPassword = () => {
+  axios.defaults.withCredentials = true;
+
+  const axios = require("axios");
+
   const [submitting, setSubmitting] = useState(false);
   const [resetDone, setResetDone] = useState("");
   const [error, setError] = useState("");

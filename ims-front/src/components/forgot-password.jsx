@@ -4,13 +4,18 @@ import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
-import axios from "axios";
+// import axios from "axios"; // this cause import error, use the require method instead
 // import ENV from "../env";
 // import { encrypt, decrypt } from "../encrypter";
 
-axios.defaults.withCredentials = true;
+
 
 const ForgotPassword = () => {
+  axios.defaults.withCredentials = true;
+
+  // This require method must be done inside a function
+  const axios = require("axios");
+
   const [submitting, setSubmitting] = useState(false);
   const [resetSent, setResetSent] = useState("");
   const [recoveryEmail, setRecoveryEmail] = useState("");
