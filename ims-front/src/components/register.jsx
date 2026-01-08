@@ -106,15 +106,20 @@ export default function Register() {
           <div style={{ color: "red", marginBottom: "10px" }}>{error}</div>
         )}
 
-        <TextField required className="text-field" margin="normal" name="name"
-          label="User name" type="text" value={username} onChange={nameChanged} />
+        <div style={styles.field}>
+          <TextField required className="text-field" margin="normal" name="name"
+            label="User name" type="text" value={username} onChange={nameChanged} />
+        </div>
 
-
+        <div style={styles.field}>
           <TextField required className="text-field" margin="normal" name="email"
             label="Email Address" type="email" value={email} onChange={emailChanged} />
+        </div>
 
+        <div style={styles.field}>
           <TextField required className="text-field" margin="normal" name="password"
             label="Password" type="password" value={password} onChange={passwordChanged} />
+        </div>
 
         <Button disabled={submitting} type="submit" variant="contained" color="primary"
           style={{
