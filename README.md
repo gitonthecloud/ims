@@ -39,9 +39,9 @@ documents in the directory "~/database" for more details.
 ## Set up ##
 
 ### Runtime Dependencies ###
-The IMS app requires the following components to be running:
+The IMS app requires the following runtime conditions:
 
-1. PostgreSQL
+1. PostgreSQL is running
 2. Ensure that port 3000 and 8000 are free
 
 
