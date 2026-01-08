@@ -72,16 +72,21 @@ The IMS app requires the following components to be running:
 
 1. sudo systemctl start postgresql
 2. cd ~/ims-back
-3. bash startup.sh
-4. cd ~/ims-front
-5. npm start
+3. python3 -m venv ims-back-venv
+4. source ./ims-back-venv/bin/activate
+5. pip install -r requirements.txt
+6. bash startup.sh
+7. cd ~/ims-front
+8. npm i
+9. npm start
 
 
 ### Future Enhancements ###
 
 1. Fix the hardcoded backend url reference in front-end
-2. Use Material UI in the remainder components
-3. Complete the "forgot password" flow
-4. Create docker image of the app and use it for deployment
-5. Integrate GitHub repo with CircleCI for Continuous Integration
-6. Implement the rest of the features of the IMS
+2. Make the port numbers used by the app configurable
+3. Use Material UI in the remainder components
+4. Complete the "forgot password" flow
+5. Create docker image of the app and use it for deployment
+6. Integrate GitHub repo with CircleCI for Continuous Integration
+7. Implement the rest of the features of the IMS
