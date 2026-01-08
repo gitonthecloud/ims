@@ -1,0 +1,68 @@
+Step 1: Update System Packages
+sudo apt update
+sudo apt upgrade -y
+
+Step 2: Install PostgreSQL
+sudo apt install postgresql postgresql-contrib -y
+
+Step 3: Start, Enable, Verify PostgreSQL Service
+sudo systemctl start postgresql
+sudo systemctl enable postgresql
+sudo systemctl status postgresql
+
+Step 4: Access PostgreSQL
+sudo -i -u postgres
+psql
+
+++++++++++++
+
+Step 5: Create a New User and Database
+
+sudo -i -u postgres
+psql
+CREATE DATABASE <db_name>;
+CREATE USER <postgres_user> WITH PASSWORD 'StrongDBPassword';
+# createuser -S <postgres_user>
+# createdb <db_name>
+exit (log out of postgres account)
+sudo adduser <postgres_user>
+
+# Create /tmp/create_db.sql with the following contents and
+# replace <db_name> and <postgres_user>:
+CREATE DATABASE <db_name>;
+GRANT ALL PRIVILEGES ON DATABASE <db_name> TO <postgres_user>;
+
+# Create /tmp/create_schema.sql with the following contents and
+# replace <db_name>, <field_1>, <field_2>, <field_3>, <table_name>:
+CREATE SCHEMA <db_name>
+    CREATE TABLE IF NOT EXISTS <table_name> (
+        id serial PRIMARY KEY,
+        <field_1> VARCHAR (200),
+        <field_2> date,
+        <field_3> BOOLEAN DEFAULT FALSE
+    );
+
+GRANT ALL ON SCHEMA <db_name> TO <postgres_user>;
+GRANT ALL ON TABLE <db_name>.<table_name> TO <postgres_user>;
+GRANT ALL ON SEQUENCE <db_name>.<table_name>_id_seq TO <postgres_user>;
+
+cp create_db.sh create_schema.sql /tmp
+
+
+sudo -i -u postgres
+bash /tmp/create_db.sh ims
+# psql -U postgres -f /tmp/create_db.sql
+psql -U postgres -d <db_name> -f /tmp/create_schema.sql
+
+Step 6: Verify Installation
+psql -U <postgres_user> -d <db_name> -h 127.0.0.1 -W
+
+
+# Configure pg_hba.conf for secure remote access if needed.
+
+# If need to change postgres user password, use:
+# psql
+# ALTER USER <postgres_user> PASSWORD 'new_password';
+
+# If using ssl, refer to
+# https://documentation.ubuntu.com/server/how-to/databases/install-postgresql/
