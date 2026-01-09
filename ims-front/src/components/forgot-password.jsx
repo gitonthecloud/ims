@@ -77,24 +77,23 @@ const ForgotPassword = () => {
   return (
     <div className="container mt-5">
       <main className="" style={styles.form}>
-        <div className="paper">
-          <Box variant="outlined" className="box">
-            <Typography component="h1" variant="h3" gutterBottom>Forgot Password</Typography>
-            <Typography component="p" gutterBottom>Forgot-Password page for IMS App</Typography>
+        <Box variant="outlined" className="box">
+          <Typography component="h1" variant="h3" gutterBottom>Forgot Password</Typography>
+          <Typography component="p" gutterBottom>Forgot-Password page for IMS App</Typography>
+        </Box>
+        <form className="form" method="post" onSubmit={sendNow}>
+          <TextField required className="text-field" margin="normal" name="email" label="Email Address" type="email" value={recoveryEmail} onChange={updateRecoveryEmail} />
+          <Box mb={6}>
+            <Button disabled={submitting} type="submit" variant="contained" color="primary">
+              {submitting && <CircularProgress size={24} className="button-progress" />}
+              {submitting ? "Sending ..." : "Send"}
+            </Button>
           </Box>
-          <form className="form" method="post" onSubmit={sendNow}>
-            <TextField required className="text-field" margin="normal" name="email" label="Email Address" type="email" value={recoveryEmail} onChange={updateRecoveryEmail} />
-            <Box mb={6}>
-              <Button disabled={submitting} type="submit" variant="contained" color="primary">
-                {submitting && <CircularProgress size={24} className="button-progress" />}
-                {submitting ? "Sending ..." : "Send"}
-              </Button>
-            </Box>
-          </form>
-          <div className="msg">
-            {resetSent ? <div className="successm">A recovery email has been sent to {displayEmail}. Please follow further instructions in that email.</div> : <div className="errorm">{error}</div>}
-          </div>
+        </form>
+        <div className="msg">
+          {resetSent ? <div className="successm">A recovery email has been sent to {displayEmail}. Please follow further instructions in that email.</div> : <div className="errorm">{error}</div>}
         </div>
+
       </main>
     </div>
   );
