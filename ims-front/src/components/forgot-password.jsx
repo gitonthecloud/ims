@@ -11,10 +11,12 @@ import TextField from "@mui/material/TextField";
 
 
 const ForgotPassword = () => {
-  axios.defaults.withCredentials = true;
 
   // This require method must be done inside a function
   const axios = require("axios");
+
+  // axios.defaults.withCredentials = true;
+
 
   const [submitting, setSubmitting] = useState(false);
   const [resetSent, setResetSent] = useState("");
@@ -74,7 +76,7 @@ const ForgotPassword = () => {
 
   return (
     <div className="container mt-5">
-      <main className="">
+      <main className="" style={styles.form}>
         <div className="paper">
           <Box variant="outlined" className="box">
             <Typography component="h1" variant="h3" gutterBottom>Forgot Password</Typography>
@@ -98,5 +100,15 @@ const ForgotPassword = () => {
   );
 
 }
+
+const styles = {
+  form: {
+    width: "400px",
+    margin: "50px auto",
+    padding: "20px",
+    border: "2px solid #ccc",
+    borderRadius: "20px"
+  }
+};
 
 export default ForgotPassword;
