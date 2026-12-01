@@ -90,3 +90,10 @@ The IMS app requires the following runtime conditions:
 5. Create docker image of the app and use it for deployment
 6. Integrate GitHub repo with CircleCI for Continuous Integration
 7. Implement the rest of the features of the IMS
+
+
+## Licence
+
+© 2026 Swee Hing Lee (All rights reserved)
+
+This repository is publicly viewable for portfolio and evaluation purposes only; it is not open source.
